@@ -1,0 +1,33 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ED1C24" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#08090C" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="#0b0d12"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+  <g fill="#13161D" stroke="#2B323E" stroke-width="2">
+    <path d="M240 50H310V120L300 130H230V60Z"/>
+    <path d="M330 50H400V120L390 130H320V60Z"/>
+    <path d="M420 50H490V120L480 130H410V60Z"/>
+    <path d="M240 140H310V210L300 220H230V150Z"/>
+    <path d="M330 140H400V210L390 220H320V150Z"/>
+    <path d="M420 140H490V210L480 220H410V150Z"/>
+    <path d="M240 230H310V300L300 310H230V240Z"/>
+    <path d="M330 230H400V300L390 310H320V240Z"/>
+    <path d="M420 230H490V300L480 310H410V240Z"/>
+  </g>
+  <g stroke="#ED1C24" stroke-width="11" stroke-linecap="square">
+    <path d="M254 74l32 32M286 74l-32 32"/>
+    <path d="M344 164l32 32M376 164l-32 32"/>
+    <path d="M434 254l32 32M466 254l-32 32"/>
+  </g>
+  <g fill="none" stroke="#35E0E8" stroke-width="9">
+    <circle cx="450" cy="90" r="19"/>
+    <circle cx="270" cy="270" r="19"/>
+  </g>
+  <path d="M252 72L468 288" stroke="#ED1C24" stroke-width="14" stroke-linecap="round" opacity="0.45" filter="url(#soft)"/>
+  <path d="M252 72L468 288" stroke="#F4F6F8" stroke-width="6" stroke-linecap="round" opacity="0.9"/>
+</svg>

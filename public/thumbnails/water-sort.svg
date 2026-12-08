@@ -1,0 +1,48 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="60%" r="70%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050912" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="t1"><rect x="150" y="110" width="56" height="190" rx="26"/></clipPath>
+    <clipPath id="t2"><rect x="250" y="110" width="56" height="190" rx="26"/></clipPath>
+    <clipPath id="t3"><rect x="350" y="110" width="56" height="190" rx="26"/></clipPath>
+    <clipPath id="t4"><rect x="450" y="110" width="56" height="190" rx="26"/></clipPath>
+  </defs>
+
+  <rect width="640" height="360" fill="#050912"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+
+  <!-- liquid bands, 40px each, filled from the bottom -->
+  <g clip-path="url(#t1)">
+    <rect x="150" y="260" width="56" height="40" fill="#ed1c24"/>
+    <rect x="150" y="220" width="56" height="40" fill="#22d3ee"/>
+    <rect x="150" y="180" width="56" height="40" fill="#f5a623"/>
+    <rect x="150" y="140" width="56" height="40" fill="#22d3ee"/>
+  </g>
+  <g clip-path="url(#t2)">
+    <rect x="250" y="260" width="56" height="40" fill="#f5a623"/>
+    <rect x="250" y="220" width="56" height="40" fill="#7c4dff"/>
+    <rect x="250" y="180" width="56" height="40" fill="#ed1c24"/>
+  </g>
+  <g clip-path="url(#t3)">
+    <rect x="350" y="260" width="56" height="40" fill="#2ee59d"/>
+    <rect x="350" y="220" width="56" height="40" fill="#2ee59d"/>
+    <rect x="350" y="180" width="56" height="40" fill="#2ee59d"/>
+    <rect x="350" y="140" width="56" height="40" fill="#2ee59d"/>
+  </g>
+  <g clip-path="url(#t4)">
+    <rect x="450" y="260" width="56" height="40" fill="#7c4dff"/>
+  </g>
+
+  <!-- glass -->
+  <g fill="none" stroke="#f4f8ff" stroke-opacity="0.55" stroke-width="4">
+    <rect x="150" y="110" width="56" height="190" rx="26"/>
+    <rect x="250" y="110" width="56" height="190" rx="26"/>
+    <rect x="350" y="110" width="56" height="190" rx="26"/>
+    <rect x="450" y="110" width="56" height="190" rx="26"/>
+  </g>
+
+  <!-- the pour: tube two lifted and tipped toward tube four -->
+  <path d="M292 96 C 360 50, 420 60, 478 104" fill="none" stroke="#7c4dff" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12" opacity="0.8"/>
+</svg>
