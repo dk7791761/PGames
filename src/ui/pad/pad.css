@@ -1,0 +1,440 @@
+/* The gamepad itself. Sized in relative units so the same markup works as a
+   full-screen controller on a handset and as a shrunken mockup on the landing
+   page -- the mockup sets --pad-scale and everything follows. */
+
+.pad {
+  /* --pad-scale is inherited (default 1, see tokens.css). Setting it here would
+     shadow the value the landing page's phone mockups put on their wrapper. */
+  display: flex;
+  flex-direction: column;
+  gap: calc(16px * var(--pad-scale));
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------- stats ---- */
+
+.pad-stats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: calc(8px * var(--pad-scale));
+  padding: calc(14px * var(--pad-scale)) calc(16px * var(--pad-scale));
+  border: 1px solid var(--line);
+  border-radius: calc(var(--r-lg) * var(--pad-scale));
+  background: var(--panel-quiet);
+}
+
+.pad-stat { display: flex; flex-direction: column; gap: calc(4px * var(--pad-scale)); min-width: 0; }
+.pad-stat:last-child { text-align: right; }
+
+.pad-stat-label {
+  font-family: var(--font-mono);
+  font-size: calc(10px * var(--pad-scale));
+  letter-spacing: 0.18em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+.pad-stat-value {
+  font-family: var(--font-display);
+  font-size: calc(26px * var(--pad-scale));
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pad-stat-value.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.pad-stat:first-child .pad-stat-value { color: var(--seat, var(--accent)); }
+
+.pad-prompt {
+  font-size: calc(15px * var(--pad-scale));
+  line-height: 1.4;
+  color: var(--text);
+  text-align: center;
+  margin: 0;
+  min-height: calc(21px * var(--pad-scale));
+}
+
+/* ---------------------------------------------------------------- main ---- */
+
+.pad-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.wheel-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(14px * var(--pad-scale));
+  width: 100%;
+}
+
+.pad-main-label {
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--pad-scale));
+  letter-spacing: 0.2em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+/* wheel --------------------------------------------------------------------- */
+
+.wheel {
+  position: relative;
+  width: min(100%, 62vw, calc(260px * var(--pad-scale)));
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wheel-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-hi);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(237, 28, 36, 0.07), transparent 62%),
+    rgba(10, 10, 13, 0.7);
+  box-shadow: inset 0 0 40px -18px var(--seat, var(--accent));
+}
+
+/* The travel indicator riding the rim. */
+.wheel-marker {
+  position: absolute;
+  inset: 0;
+  transition: transform 60ms linear;
+}
+.wheel-marker::before {
+  content: '';
+  position: absolute;
+  top: calc(-3px * var(--pad-scale));
+  left: 50%;
+  width: calc(56px * var(--pad-scale));
+  height: calc(9px * var(--pad-scale));
+  margin-left: calc(-28px * var(--pad-scale));
+  border-radius: var(--r-pill);
+  background: var(--seat, var(--accent));
+  box-shadow: 0 0 20px -2px var(--seat, var(--accent));
+}
+
+.wheel-hub { display: grid; place-items: center; transition: transform 60ms linear; }
+.wheel-hub svg { width: calc(52px * var(--pad-scale)); height: calc(52px * var(--pad-scale)); }
+
+.wheel-tilt {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-hi);
+  background: var(--panel);
+  font-family: var(--font-mono);
+  font-size: calc(11px * var(--pad-scale));
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.wheel-tilt.is-on { color: var(--text); border-color: var(--ok); }
+.wheel-tilt.is-on .dot { background: var(--ok); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2); }
+
+/* stick --------------------------------------------------------------------- */
+
+.stick {
+  position: relative;
+  width: min(100%, 62vw, calc(250px * var(--pad-scale)));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--line-hi);
+  background: radial-gradient(circle at 50% 40%, rgba(237, 28, 36, 0.05), rgba(10, 10, 13, 0.8));
+  display: grid;
+  place-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.stick-crosshair {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  border: 1px dashed rgba(148, 180, 220, 0.16);
+}
+
+.stick-knob {
+  width: calc(76px * var(--pad-scale));
+  height: calc(76px * var(--pad-scale));
+  border-radius: 50%;
+  transition: transform 40ms linear;
+  will-change: transform;
+}
+
+/* tap zone ------------------------------------------------------------------ */
+
+.tap-zone {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: calc(180px * var(--pad-scale));
+  border-radius: calc(var(--r-xl) * var(--pad-scale));
+  border: 1px solid var(--line-hi);
+  background: radial-gradient(circle at 50% 45%, rgba(237, 28, 36, 0.08), rgba(10, 10, 13, 0.86));
+  display: grid;
+  place-content: center;
+  gap: calc(10px * var(--pad-scale));
+  justify-items: center;
+  transition: transform 60ms var(--ease), background 100ms var(--ease);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tap-zone.is-down {
+  transform: scale(0.975);
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--seat) 34%, transparent), rgba(10, 10, 13, 0.9));
+}
+
+.tap-ring {
+  position: absolute;
+  inset: calc(18px * var(--pad-scale));
+  border-radius: calc(var(--r-xl) * var(--pad-scale));
+  border: 2px solid color-mix(in srgb, var(--seat) 40%, transparent);
+  pointer-events: none;
+}
+.tap-zone.is-down .tap-ring { inset: calc(10px * var(--pad-scale)); border-color: var(--seat); }
+
+.tap-label {
+  font-family: var(--font-display);
+  font-size: calc(48px * var(--pad-scale));
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--seat, var(--accent));
+}
+
+.tap-hint {
+  font-size: calc(13px * var(--pad-scale));
+  color: var(--muted);
+  max-width: 22ch;
+  text-align: center;
+}
+
+/* ------------------------------------------------------------- buttons ---- */
+
+.pad-rows { flex: 0 0 auto; display: flex; flex-direction: column; gap: calc(12px * var(--pad-scale)); }
+.pad-row { display: flex; gap: calc(12px * var(--pad-scale)); }
+
+.pad-btn {
+  flex: 1;
+  min-height: calc(74px * var(--pad-scale));
+  padding: calc(10px * var(--pad-scale));
+  border-radius: calc(var(--r-lg) * var(--pad-scale));
+  border: 1px solid var(--line-hi);
+  background: var(--panel);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-size: calc(16px * var(--pad-scale));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: transform 60ms var(--ease), background 90ms var(--ease), border-color 90ms var(--ease);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  line-height: 1.25;
+}
+.pad-btn.is-round { flex: 0 0 auto; aspect-ratio: 1; border-radius: 50%; min-width: calc(74px * var(--pad-scale)); }
+.pad-btn.is-down { transform: scale(0.95); }
+
+/* Tic Tac Toe squares once taken, in the Pi Square colours: X red, O black. */
+.pad-btn.mark-x { background: #ED1C24; border-color: #FF3B3B; color: #fff; font-size: calc(30px * var(--pad-scale)); }
+.pad-btn.mark-o { background: #000; border-color: rgba(255, 255, 255, 0.55); color: #fff; font-size: calc(30px * var(--pad-scale)); }
+
+.pad-btn.tone-primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+.pad-btn.tone-primary.is-down { background: var(--accent-hi); }
+
+.pad-btn.tone-a { background: color-mix(in srgb, var(--p1) 20%, var(--panel)); border-color: var(--p1); color: var(--p1); }
+.pad-btn.tone-b { background: color-mix(in srgb, var(--p2) 20%, var(--panel)); border-color: var(--p2); color: var(--p2); }
+.pad-btn.tone-c { background: color-mix(in srgb, var(--p3) 20%, var(--panel)); border-color: var(--p3); color: var(--p3); }
+.pad-btn.tone-d { background: color-mix(in srgb, var(--p4) 20%, var(--panel)); border-color: var(--p4); color: var(--p4); }
+
+.pad-btn.tone-a.is-down, .pad-btn.tone-b.is-down,
+.pad-btn.tone-c.is-down, .pad-btn.tone-d.is-down { filter: brightness(1.5); }
+
+/* The game confirmed this choice -- e.g. the correct trivia answer. */
+.pad-btn.is-locked {
+  box-shadow: 0 0 0 2px var(--ok), 0 0 28px -6px var(--ok);
+}
+
+/* Quiz layouts have no main control, so the grid should own the empty space. */
+.pad.is-grid .pad-rows { flex: 1; }
+.pad.is-grid .pad-row { flex: 1; }
+.pad.is-grid .pad-btn { font-size: calc(19px * var(--pad-scale)); }
+
+/* swipe pad ------------------------------------------------------------------ */
+
+.pad-main.is-swipe { place-items: stretch; }
+
+.swipe-pad {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: calc(300px * var(--pad-scale));
+  border-radius: calc(var(--r-lg) * var(--pad-scale));
+  border: 1px solid var(--line-hi);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.swipe-pad.is-shoot,
+.swipe-pad.is-keep { box-shadow: 0 0 0 1px color-mix(in srgb, var(--seat) 45%, transparent); }
+
+.swipe-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* hand of cards (Last Card) ----------------------------------------------- */
+
+.pad-main.is-hand { place-items: stretch; align-items: stretch; }
+
+.hand-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: calc(12px * var(--pad-scale));
+  width: 100%;
+  min-height: 0;
+}
+
+.hand-table {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-hi);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.hand-table-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #8a94a3; }
+.hand-color { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-weight: 600; font-size: 15px; }
+.hand-color i { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.85); }
+
+.hand-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+  gap: 10px 8px;
+  align-content: start;
+  padding: 8px 2px 4px;
+  overflow-y: auto;
+  max-height: 46vh;
+}
+.hand-slot {
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: transform 120ms ease, opacity 120ms ease, filter 120ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.hand-slot.is-dim { opacity: 0.38; filter: saturate(0.6); }
+.hand-pad.is-turn .hand-slot.is-playable .hand-card { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9), 0 6px 14px rgba(0, 0, 0, 0.45); }
+.hand-slot.is-picked { transform: translateY(-10px); }
+.hand-slot.is-picked .hand-card { box-shadow: 0 0 0 3px var(--seat), 0 10px 22px rgba(0, 0, 0, 0.55) !important; }
+.hand-empty { grid-column: 1 / -1; text-align: center; color: #8a94a3; }
+
+.hand-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 5 / 7.4;
+  border-radius: 9px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 12px),
+    var(--card);
+  border: 3px solid #fff;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  user-select: none;
+}
+.hand-card.is-wild { background: #15171C; }
+.hand-card.is-small { width: 44px; border-width: 2px; border-radius: 7px; }
+.hand-card.is-empty { background: rgba(255, 255, 255, 0.06); border-style: dashed; border-color: rgba(255, 255, 255, 0.25); }
+.hand-mark { display: grid; place-items: center; width: 70%; aspect-ratio: 1; }
+.hand-mark > * { grid-area: 1 / 1; }
+.hand-mark b {
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+.hand-card.is-small .hand-mark b { font-size: 20px; }
+.hand-mark svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.3)); }
+.hand-mark b.hand-four {
+  display: grid;
+  place-items: center;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #15171C;
+  font-size: 15px;
+  font-style: normal;
+  text-shadow: none;
+}
+.hand-card.is-small .hand-mark b.hand-four { font-size: 10px; }
+.hand-corner {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  font-family: 'Chakra Petch', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1;
+}
+.hand-corner.is-end { top: auto; left: auto; bottom: 3px; right: 5px; transform: rotate(180deg); }
+.hand-card.is-small .hand-corner { display: none; }
+
+.hand-play {
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--seat);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  border: 0;
+}
+
+.hand-choose {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(8, 9, 12, 0.94);
+}
+.hand-choose p { margin: 0; text-align: center; font-weight: 600; font-size: 17px; }
+.hand-choose-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hand-choose-grid button {
+  min-height: 84px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+.hand-choose-cancel { align-self: center; padding: 8px 16px; border: 1px solid var(--line-hi); border-radius: 8px; background: none; color: inherit; }
