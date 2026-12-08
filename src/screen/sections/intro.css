@@ -1,0 +1,272 @@
+/* The opener. Black room, a red glow, embers, and one button. On Explore the
+   two halves part, the brand flies through, and the landing page (a later
+   sibling, .pg) pops up behind. */
+
+.pi-intro {
+  --red: #ED1C24;
+  --red-hi: #FF3B3B;
+  --paper: #F4F6F8;
+  --steel: #8A94A3;
+  --mx: 50%;
+  --my: 45%;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--paper);
+  font-family: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  isolation: isolate;
+}
+
+/* The ground is two halves, so leaving can split it open. */
+.pi-intro-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50.5%;
+  z-index: -3;
+  background: #040405;
+  transition: transform 900ms var(--ease);
+}
+.pi-intro-half--top { top: 0; }
+.pi-intro-half--bottom { bottom: 0; }
+.pi-intro.is-leaving .pi-intro-half--top { transform: translateY(-101%); }
+.pi-intro.is-leaving .pi-intro-half--bottom { transform: translateY(101%); }
+
+.pi-intro-glow {
+  position: absolute;
+  inset: -20%;
+  z-index: -2;
+  background:
+    radial-gradient(40% 40% at var(--mx) var(--my), rgba(237, 28, 36, 0.22), transparent 70%),
+    radial-gradient(60% 50% at 50% 115%, rgba(237, 28, 36, 0.28), transparent 70%),
+    radial-gradient(50% 40% at 50% -10%, rgba(255, 255, 255, 0.05), transparent 70%);
+  transition: background-position 600ms linear;
+  animation: pi-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes pi-breathe { from { opacity: .75; } to { opacity: 1; } }
+
+.pi-intro-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(60% 55% at 50% 50%, #000, transparent 85%);
+  -webkit-mask-image: radial-gradient(60% 55% at 50% 50%, #000, transparent 85%);
+}
+
+/* Embers rising through the light. */
+.pi-intro-motes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pi-intro-motes i {
+  position: absolute;
+  bottom: -10px;
+  left: calc(4% + var(--k) * 6.8%);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--red-hi);
+  box-shadow: 0 0 10px 2px rgba(237, 28, 36, 0.7);
+  opacity: 0;
+  animation: pi-rise calc(9s + var(--k) * 0.55s) linear calc(var(--k) * -1.3s) infinite;
+}
+.pi-intro-motes i:nth-child(3n) { background: #fff; box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.5); width: 2px; height: 2px; }
+@keyframes pi-rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: .9; }
+  85% { opacity: .5; }
+  100% { transform: translate(40px, -105vh); opacity: 0; }
+}
+
+/* HUD brackets framing the screen. */
+.pi-intro-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 0 solid rgba(255, 255, 255, 0.28);
+  animation: pi-fade 1.2s var(--ease) 1.2s both;
+}
+.pi-intro-corner.is-tl { top: 28px; left: 28px; border-top-width: 1px; border-left-width: 1px; }
+.pi-intro-corner.is-tr { top: 28px; right: 28px; border-top-width: 1px; border-right-width: 1px; }
+.pi-intro-corner.is-bl { bottom: 28px; left: 28px; border-bottom-width: 1px; border-left-width: 1px; }
+.pi-intro-corner.is-br { bottom: 28px; right: 28px; border-bottom-width: 1px; border-right-width: 1px; border-color: var(--red); }
+@keyframes pi-fade { from { opacity: 0; } }
+
+/* ------------------------------------------------------------ stage ---- */
+
+.pi-intro-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 16px;
+  transition: transform 900ms var(--ease), opacity 600ms var(--ease), filter 700ms var(--ease);
+}
+.pi-intro-stage > * { animation: pi-in 1.1s var(--ease) both; }
+.pi-intro-logo { animation-delay: .15s !important; }
+.pi-intro-eyebrow { animation-delay: .45s !important; }
+.pi-intro-word { animation-delay: .6s !important; }
+.pi-intro-line { animation-delay: .85s !important; }
+.pi-intro-explore { animation-delay: 1.05s !important; }
+.pi-intro-hint { animation-delay: 1.3s !important; }
+@keyframes pi-in {
+  from { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+}
+
+.pi-intro-logo {
+  height: clamp(44px, 6vw, 72px);
+  width: auto;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.6));
+}
+
+.pi-intro-eyebrow {
+  margin-top: 30px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+
+.pi-intro-word {
+  margin: 14px 0 0;
+  font-family: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(58px, 12.5vw, 184px);
+  line-height: .92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.pi-intro-pi {
+  background: linear-gradient(180deg, #ffffff 30%, #b9c0ca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* GAMING in red, with a sheen that crosses it every few seconds. */
+.pi-intro-gaming {
+  background:
+    linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%) no-repeat,
+    linear-gradient(180deg, var(--red-hi), var(--red) 55%, #a50f16);
+  background-size: 250% 100%, 100% 100%;
+  background-position: 180% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 10px 40px rgba(237, 28, 36, 0.45));
+  animation: pi-sheen 5.5s ease-in-out 2s infinite;
+  padding-right: .06em; /* keeps the italic G from clipping */
+}
+@keyframes pi-sheen {
+  0%, 55% { background-position: 180% 0, 0 0; }
+  85%, 100% { background-position: -80% 0, 0 0; }
+}
+
+.pi-intro-line {
+  margin: 22px 0 0;
+  font-size: clamp(16px, 1.7vw, 21px);
+  color: #c9ced6;
+  letter-spacing: 0.01em;
+}
+
+.pi-intro-explore {
+  --cut: 14px;
+  position: relative;
+  margin-top: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 46px;
+  border: 0;
+  cursor: pointer;
+  overflow: hidden;
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  background: linear-gradient(180deg, var(--red-hi), var(--red));
+  color: #fff;
+  font-family: 'Chakra Petch', 'Segoe UI', system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  transition: transform 220ms var(--ease), filter 220ms var(--ease);
+  filter: drop-shadow(0 14px 34px rgba(237, 28, 36, 0.45));
+}
+.pi-intro-explore::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: pi-shine 3.6s ease-in-out 2.4s infinite;
+}
+@keyframes pi-shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.pi-intro-explore:hover { transform: translateY(-3px); filter: drop-shadow(0 18px 44px rgba(237, 28, 36, 0.65)); }
+.pi-intro-explore:active { transform: scale(.97); }
+.pi-intro-explore:focus-visible { outline: 2px solid #fff; outline-offset: 6px; }
+.pi-intro-explore svg { transition: transform 220ms var(--ease); }
+.pi-intro-explore:hover svg { transform: translateX(4px); }
+
+.pi-intro-hint {
+  margin-top: 26px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #5f6671;
+}
+
+/* ------------------------------------------------------------ leave ---- */
+
+.pi-intro.is-leaving { pointer-events: none; }
+.pi-intro.is-leaving .pi-intro-stage { transform: scale(1.35); opacity: 0; filter: blur(10px); }
+.pi-intro.is-leaving .pi-intro-glow,
+.pi-intro.is-leaving .pi-intro-grid,
+.pi-intro.is-leaving .pi-intro-motes,
+.pi-intro.is-leaving .pi-intro-corner { opacity: 0; transition: opacity 500ms var(--ease); }
+
+/* The landing waits behind the opener, then pops up as it parts. */
+.pi-intro ~ .pg { opacity: 0; transform: scale(.94); }
+.pi-intro.is-leaving ~ .pg { animation: pi-pop 900ms var(--ease) 150ms both; }
+@keyframes pi-pop {
+  from { opacity: 0; transform: scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 560px) {
+  .pi-intro-eyebrow { letter-spacing: 0.28em; font-size: 10px; }
+  .pi-intro-explore { padding: 18px 36px; font-size: 16px; }
+  .pi-intro-corner { width: 22px; height: 22px; }
+  .pi-intro-corner.is-tl, .pi-intro-corner.is-tr { top: 16px; }
+  .pi-intro-corner.is-bl, .pi-intro-corner.is-br { bottom: 16px; }
+  .pi-intro-corner.is-tl, .pi-intro-corner.is-bl { left: 16px; }
+  .pi-intro-corner.is-tr, .pi-intro-corner.is-br { right: 16px; }
+}
+
+/* A hairline that fills while the opener waits, then the page opens. */
+.pi-intro-progress {
+  position: relative;
+  display: block;
+  width: 160px;
+  height: 1px;
+  margin-top: 28px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+}
+.pi-intro-progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ED1C24;
+  transform-origin: left;
+  animation: pi-intro-fill 3.2s linear forwards;
+}
+@keyframes pi-intro-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .pi-intro-progress::after { animation-duration: 1.2s; } }

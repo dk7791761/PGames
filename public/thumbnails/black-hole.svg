@@ -1,0 +1,36 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="58%" r="60%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#050912" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="void" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="72%" stop-color="#050912"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </radialGradient>
+    <filter id="blur10" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+
+  <rect width="640" height="360" fill="#050912"/>
+  <rect width="640" height="360" fill="url(#glow)"/>
+
+  <!-- city blocks, in perspective -->
+  <g fill="#f4f8ff" fill-opacity="0.07" stroke="#f4f8ff" stroke-opacity="0.14">
+    <rect x="70" y="70" width="80" height="54" rx="6"/>
+    <rect x="490" y="62" width="90" height="60" rx="6"/>
+    <rect x="96" y="250" width="70" height="50" rx="6"/>
+    <rect x="486" y="244" width="76" height="56" rx="6"/>
+  </g>
+
+  <!-- the hole -->
+  <ellipse cx="320" cy="212" rx="126" ry="58" fill="#8b5cf6" opacity="0.4" filter="url(#blur10)"/>
+  <ellipse cx="320" cy="212" rx="112" ry="50" fill="url(#void)" stroke="#8b5cf6" stroke-width="4"/>
+
+  <!-- things falling in -->
+  <rect x="262" y="166" width="22" height="30" rx="4" fill="#f5a623" transform="rotate(-24 273 181)"/>
+  <circle cx="352" cy="176" r="12" fill="#2ee59d"/>
+  <rect x="304" y="126" width="16" height="24" rx="3" fill="#ff4fa3" transform="rotate(18 312 138)" opacity="0.85"/>
+  <circle cx="392" cy="140" r="7" fill="#35e0e8" opacity="0.7"/>
+  <circle cx="236" cy="138" r="6" fill="#f4f8ff" opacity="0.5"/>
+</svg>

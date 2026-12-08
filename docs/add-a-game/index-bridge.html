@@ -1,0 +1,21 @@
+<!-- The page -> game half of the bridge. Put this <script> in your WebGL
+     template's index.html before the Unity loader runs (see
+     ~/Desktop/<your-unity-project>/Assets/WebGLTemplates/PiGaming for a full one),
+     and set `instance` when createUnityInstance resolves. -->
+<script>
+  var instance = null;   // set in createUnityInstance(...).then(function (i) { instance = i; flush(); })
+  var pending = [];
+
+  function deliver(data) {
+    try { instance.SendMessage("GameHost", "OnCommand", JSON.stringify(data)); }
+    catch (e) { console.warn("bridge SendMessage failed", e); }
+  }
+  function flush() { while (pending.length) deliver(pending.shift()); }
+
+  window.addEventListener("message", function (ev) {
+    if (ev.origin !== window.location.origin) return;
+    var data = ev.data;
+    if (!data || typeof data.type !== "string" || data.type.indexOf("xx:") !== 0) return;
+    if (instance) deliver(data); else pending.push(data);
+  });
+</script>
