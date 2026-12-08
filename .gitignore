@@ -1,0 +1,10 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+.env
+dist/
+
+# Unity racing build: WebGL_Game.data is ~580 MB, over GitHub's 100 MB file
+# limit. Host it on object storage (R2/S3) for production instead.
+public/racing/Build/
+

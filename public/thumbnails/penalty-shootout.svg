@@ -1,0 +1,44 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2a18"/>
+      <stop offset="100%" stop-color="#16402a"/>
+    </linearGradient>
+    <radialGradient id="flood" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#2EE59D" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#08090C" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="net" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#F4F6F8" stroke-opacity="0.22" stroke-width="1"/>
+    </pattern>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <rect width="640" height="360" fill="#0b0d12"/>
+  <rect y="150" width="640" height="210" fill="url(#pitch)"/>
+  <g fill="#ffffff" opacity="0.05">
+    <rect y="190" width="640" height="28"/><rect y="246" width="640" height="34"/><rect y="310" width="640" height="40"/>
+  </g>
+  <rect width="640" height="360" fill="url(#flood)"/>
+  <!-- ad boards -->
+  <rect x="0" y="130" width="640" height="18" fill="#14070A"/>
+  <rect x="0" y="147" width="640" height="2" fill="#ED1C24"/>
+  <!-- goal -->
+  <rect x="170" y="62" width="300" height="100" fill="url(#net)"/>
+  <path d="M170 164V60H470V164" fill="none" stroke="#F4F6F8" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M110 164H530" stroke="#F4F6F8" stroke-opacity="0.5" stroke-width="3"/>
+  <!-- keeper diving right -->
+  <g transform="translate(380 118) rotate(-58)">
+    <rect x="-13" y="-40" width="26" height="46" rx="10" fill="#35E0E8"/>
+    <circle cx="0" cy="-52" r="10" fill="#C98E6B"/>
+    <path d="M-10 -34L-24 -70M10 -34L24 -70" stroke="#35E0E8" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="-25" cy="-74" r="7" fill="#F5A623"/><circle cx="25" cy="-74" r="7" fill="#F5A623"/>
+    <path d="M-6 4L-10 34M6 4L10 34" stroke="#1A1D24" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <!-- ball flight: curled into the top corner -->
+  <path d="M320 318C250 250 190 150 214 88" fill="none" stroke="#ED1C24" stroke-width="10" stroke-linecap="round" opacity="0.45" filter="url(#soft)"/>
+  <path d="M320 318C250 250 190 150 214 88" fill="none" stroke="#F4F6F8" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+  <circle cx="214" cy="88" r="11" fill="#F4F6F8"/>
+  <circle cx="214" cy="88" r="4" fill="#101319"/>
+  <!-- spot -->
+  <ellipse cx="320" cy="326" rx="16" ry="5" fill="#F4F6F8" opacity="0.6"/>
+</svg>

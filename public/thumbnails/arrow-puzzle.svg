@@ -1,0 +1,19 @@
+<svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="g" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#ED1C24" stop-opacity="0.22"/><stop offset="100%" stop-color="#08090C" stop-opacity="0"/></radialGradient>
+<marker id="h" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F4F6F8"/></marker>
+<marker id="hr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ED1C24"/></marker></defs>
+<rect width="640" height="360" fill="#0b0d12"/><rect width="640" height="360" fill="url(#g)"/>
+<g fill="#ffffff" opacity="0.06">
+<circle cx="200" cy="80" r="3"/><circle cx="260" cy="80" r="3"/><circle cx="320" cy="80" r="3"/><circle cx="380" cy="80" r="3"/><circle cx="440" cy="80" r="3"/>
+<circle cx="200" cy="140" r="3"/><circle cx="440" cy="140" r="3"/><circle cx="200" cy="200" r="3"/><circle cx="440" cy="200" r="3"/>
+<circle cx="200" cy="260" r="3"/><circle cx="260" cy="260" r="3"/><circle cx="320" cy="260" r="3"/><circle cx="380" cy="260" r="3"/><circle cx="440" cy="260" r="3"/></g>
+<g stroke="#F4F6F8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M200 140 H 300 V 200" marker-end="url(#h)"/>
+<path d="M440 80 V 140 H 360" marker-end="url(#h)"/>
+<path d="M260 260 V 210" marker-end="url(#h)"/>
+<path d="M440 260 H 380 V 220" marker-end="url(#h)"/>
+</g>
+<path d="M330 120 H 400 V 60 H 560" stroke="#ED1C24" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" marker-end="url(#hr)"/>
+<rect x="318" y="108" width="24" height="24" rx="5" fill="none" stroke="#ED1C24" stroke-width="2.5" opacity="0.9"/>
+<path d="M565 52 l18 -8 M567 60 l20 0 M565 68 l18 8" stroke="#ED1C24" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+</svg>
