@@ -1,0 +1,21 @@
+/* The "P1 · CONNECTED" status line. Lives here rather than in controller.css
+   because the landing page's phone mockups render the same markup. */
+
+.c-seat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: calc(12px * var(--pad-scale, 1));
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+}
+.c-seat-id { font-weight: 700; }
+.c-seat-state { color: var(--dim); }
+
+/* Three bars, tallest on the right -- signal, not a chart. */
+.c-signal { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+.c-signal i { width: 3px; border-radius: 2px; background: var(--accent); }
+.c-signal i:nth-child(1) { height: 7px; opacity: 0.5; }
+.c-signal i:nth-child(2) { height: 11px; opacity: 0.75; }
+.c-signal i:nth-child(3) { height: 16px; }
